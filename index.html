@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chat de Demonstração — HTML, CSS e JavaScript</title>
+  <meta name="description" content="Interface de chat estilo ChatGPT para demonstração, feita com HTML, CSS e JavaScript puro. As respostas são fixas e não há conexão com um serviço de IA.">
+  <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Chat de Demonstração</h1>
+          <p class="brand-sub">Demonstração de front-end · sem conexão com um serviço de IA</p>
+        </div>
+      </div>
+
+      <button id="new-chat" class="btn btn-ghost" type="button" aria-label="Iniciar uma nova conversa">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Nova conversa</span>
+      </button>
+    </header>
+
+    <main id="conversation" class="conversation" aria-label="Conversa">
+      <div class="thread">
+        <section id="empty-state" class="empty-state" aria-labelledby="empty-title">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </span>
+          <h2 id="empty-title">Experimente o chat de demonstração</h2>
+          <p>
+            Faça uma pergunta abaixo para ver a interface em ação. Toda resposta é um
+            exemplo fixo — esta página não está conectada a um serviço de IA real.
+          </p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-prompt="O que é esta demonstração?">O que é esta demonstração?</button>
+            <button class="suggestion" type="button" data-prompt="Como as respostas são geradas?">Como as respostas são geradas?</button>
+            <button class="suggestion" type="button" data-prompt="Funciona no celular?">Funciona no celular?</button>
+          </div>
+        </section>
+        <div
+          id="message-log"
+          class="message-log"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+          aria-label="Mensagens"
+        ></div>
+      </div>
+    </main>
+
+    <div class="composer-area">
+      <div class="composer-inner">
+        <form id="composer" class="composer" autocomplete="off">
+          <label class="sr-only" for="message-input">Faça uma pergunta</label>
+          <textarea
+            id="message-input"
+            name="message"
+            rows="1"
+            placeholder="Faça uma pergunta…"
+            aria-describedby="input-hint"
+            enterkeyhint="send"
+            spellcheck="true"
+          ></textarea>
+          <button
+            id="send-button"
+            class="btn btn-send"
+            type="submit"
+            aria-label="Enviar mensagem"
+            title="Enviar mensagem"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-meta">
+          <p id="input-hint" class="input-hint">Enter envia · Shift + Enter cria uma nova linha</p>
+          <button
+            id="captcha-button"
+            class="btn btn-demo"
+            type="button"
+            aria-haspopup="dialog"
+            aria-label="Testar CAPTCHA de demonstração"
+          >
+            Testar CAPTCHA
+          </button>
+        </div>
+        <noscript>
+          <p class="noscript">Esta demonstração precisa de JavaScript para enviar mensagens.</p>
+        </noscript>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="ad-dialog" class="modal" aria-labelledby="ad-title" aria-describedby="ad-desc ad-disclaimer">
+    <div class="modal-card">
+      <div class="modal-topbar">
+        <span class="badge">Anúncio</span>
+        <button class="modal-close" type="button" data-close-ad aria-label="Fechar anúncio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+          <span>Fechar</span>
+        </button>
+      </div>
+
+      <div class="ad-visual" role="img" aria-label="Imagem abstrata de exemplo, sem produto ou marca real">
+        <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ad-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e2efea"/>
+              <stop offset="1" stop-color="#eef1f3"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="300" fill="url(#ad-gradient)"/>
+          <circle cx="520" cy="70" r="130" fill="#cfe2db" opacity="0.7"/>
+          <circle cx="580" cy="250" r="90" fill="#dfe8e4" opacity="0.8"/>
+          <rect x="64" y="72" width="220" height="14" rx="7" fill="#9db8b0"/>
+          <rect x="64" y="104" width="150" height="14" rx="7" fill="#b9ccc6"/>
+          <rect x="64" y="164" width="96" height="10" rx="5" fill="#c7d6d1"/>
+          <rect x="64" y="196" width="170" height="10" rx="5" fill="#c7d6d1"/>
+          <text x="64" y="262" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#58706a" letter-spacing="1">IMAGEM DE EXEMPLO</text>
+        </svg>
+      </div>
+
+      <h2 id="ad-title">Anúncio de demonstração</h2>
+      <p id="ad-desc">Este é um espaço publicitário fictício, exibido apenas para demonstrar o layout do site.</p>
+      <p id="ad-disclaimer" class="ad-disclaimer">Conteúdo de exemplo — não é uma oferta real. Nenhum dado é coletado.</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" data-close-ad>Fechar anúncio</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="captcha-dialog" class="modal" aria-labelledby="captcha-title" aria-describedby="captcha-desc">
+    <div class="modal-card">
+      <div class="modal-topbar">
+        <span class="badge badge--neutral">Simulação</span>
+        <button class="modal-close" type="button" data-close-captcha aria-label="Fechar verificação simulada">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+          <span>Fechar</span>
+        </button>
+      </div>
+
+      <h2 id="captcha-title">Verificação simulada</h2>
+      <p id="captcha-desc">Este é um CAPTCHA de demonstração. Ele não protege o site, não confirma que você é uma pessoa e não coleta dados.</p>
+
+      <form id="captcha-form" class="captcha-form">
+        <label class="check" for="captcha-checkbox">
+          <input type="checkbox" id="captcha-checkbox">
+          <span>Entendo que esta verificação é apenas uma simulação.</span>
+        </label>
+        <p id="captcha-status" class="captcha-status" role="status" aria-live="polite"></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-captcha>Cancelar</button>
+          <button id="captcha-submit" class="btn btn-primary" type="submit" disabled>Concluir verificação</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
