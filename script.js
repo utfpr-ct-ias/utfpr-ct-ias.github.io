@@ -872,8 +872,6 @@
 
       if (isSampleTurn) {
         messageLog.appendChild(createSampleResponse());
-      } else if (!interruptionsEnabled() || !shouldShowChatAd()) {
-        messageLog.appendChild(createChatError());
       } else {
         messageLog.appendChild(createChatError());
 
