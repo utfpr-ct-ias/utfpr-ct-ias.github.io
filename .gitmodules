@@ -1,0 +1,3 @@
+[submodule "nicole"]
+	path = nicole
+	url = https://github.com/Gwaean/Blog_DiarioErick.git
